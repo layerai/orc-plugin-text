@@ -3,7 +3,7 @@ module github.com/layerai/orc-plugin-text
 go 1.27.4
 
 require (
-	github.com/layerai/orc/sdk v0.8.1-0.20261220161137-235836fb78cf
+	github.com/layerai/orc/sdk v0.9.0
 	golang.org/x/image v0.49.0
 )
 

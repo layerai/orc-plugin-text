@@ -62,8 +62,8 @@ github.com/jackc/puddle/v2 v2.2.3 h1:f8HoREISb3l5eO9coPgK7U3hKLhWGokOFVcThl5jrao
 github.com/jackc/puddle/v2 v2.2.3/go.mod h1:vriiEXHvEE654aYKXXjOvZM39qJ0q+azkZFrfEOc3H4=
 github.com/layerai/orc v0.12.0 h1:FINxSgu28qHNh/LOrATcOt7MD8n+XMjmUjD6KdI81Dc=
 github.com/layerai/orc v0.12.0/go.mod h1:k5LqkMnBrzARHubU/saGMS45Q1EhpM903oPOpFBITgs=
-github.com/layerai/orc/sdk v0.8.1-0.20261220161137-235836fb78cf h1:7gmBfh0Y46pB8YP5w9Ed+9DfQ0Le4o0GkxfMiC+ROzU=
-github.com/layerai/orc/sdk v0.8.1-0.20261220161137-235836fb78cf/go.mod h1:W5JZiZZ6unZ75c17kVQpWYFrD2oJuEB3/lEQLZ3Xg1s=
+github.com/layerai/orc/sdk v0.9.0 h1:Z62zXG6ZD7WGvrrDxHz0kgSjE+HYWSSCGNj1QKWjV4U=
+github.com/layerai/orc/sdk v0.9.0/go.mod h1:W5JZiZZ6unZ75c17kVQpWYFrD2oJuEB3/lEQLZ3Xg1s=
 github.com/pmezard/go-difflib v1.0.0/go.mod h1:iKH77koFhYxTK1pcRnkKkqfTogsbg7gZNVY4sRDYZ/4=
 github.com/russross/blackfriday/v2 v2.1.0/go.mod h1:+Rmxgy9KzJVeS9/2gXHxylqXiyQDYRxCVz55jmeOWTM=
 github.com/spf13/cobra v1.10.2 h1:DMTTonx5m65Ic0GOoRY2c16WCbHxOOw6xxezuLaBpcU=
