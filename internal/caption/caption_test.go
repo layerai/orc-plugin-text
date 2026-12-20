@@ -292,3 +292,23 @@ func TestIsFont(t *testing.T) {
 		t.Error("IsFont misjudged a file")
 	}
 }
+
+func TestMayRead(t *testing.T) {
+	for _, c := range []struct {
+		mediaType string
+		wantImage bool
+		read      bool
+	}{
+		{"image/png", true, true},
+		{"image/png", false, false},
+		{"video/mp4", true, false},
+		{"font/otf", false, true},
+		// What Linux's mime.types calls .otf.
+		{"application/vnd.oasis.opendocument.formula-template", false, true},
+		{"", false, true},
+	} {
+		if got := MayRead(c.mediaType, c.wantImage); got != c.read {
+			t.Errorf("MayRead(%q, %v) = %v, want %v", c.mediaType, c.wantImage, got, c.read)
+		}
+	}
+}

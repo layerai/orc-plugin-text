@@ -47,6 +47,21 @@ func IsFont(data []byte) bool {
 	return false
 }
 
+// MayRead reports whether a file of this media type can be the image to draw
+// on (when one is still wanted) or a font. Fonts are told by their bytes, as
+// their media type varies by machine, so only images, video and audio are
+// ruled out unread.
+func MayRead(mediaType string, wantImage bool) bool {
+	switch {
+	case strings.HasPrefix(mediaType, "image/"):
+		return wantImage
+	case strings.HasPrefix(mediaType, "video/"), strings.HasPrefix(mediaType, "audio/"):
+		return false
+	}
+
+	return true
+}
+
 // Render draws text onto the image and returns the result as a PNG of the
 // same size. Fonts are tried in order for each character, then the bundled
 // Noto Sans Bold; a character none of them has is an error, never a box.
@@ -135,7 +150,7 @@ func (s *shaper) glyph(r rune) (glyph, error) {
 		return glyph{font: f, index: index, advance: advance, space: unicode.IsSpace(r)}, nil
 	}
 
-	return glyph{}, inputErrorf("no font has a glyph for %q (U+%04X): add a font that does with uses, such as a material holding a .ttf or .otf file", r, r)
+	return glyph{}, inputErrorf("no font has a glyph for %q (U+%04X): add a font that has it to the asset's inputs: a material with a .ttf or .otf file in from, or a brand entity's refs", r, r)
 }
 
 // word is a run that breaks only at its edges: a word in a spaced script,

@@ -100,13 +100,11 @@ func gather(list []sdk.Input) (inputs, error) {
 			wantImage := in.image == nil && input.Kind != "entity"
 
 			// Read only what can be used: the first image of an asset or
-			// material, and fonts. An entity's reference images and any
-			// video stay unread.
-			switch mt := file.MediaType; {
-			case strings.HasPrefix(mt, "image/") && !wantImage:
-				continue
-			case strings.HasPrefix(mt, "image/"), isFontType(mt), mt == "", mt == "application/octet-stream":
-			default:
+			// material, and fonts, told by their bytes, since a font's media
+			// type depends on the machine (.otf is an OpenDocument template
+			// on Linux). An entity's reference images, video and audio stay
+			// unread.
+			if !caption.MayRead(file.MediaType, wantImage) {
 				continue
 			}
 
@@ -143,9 +141,4 @@ func toSDK(err error) error {
 	}
 
 	return sdk.Errorf(sdk.CodeInternal, "%v", err)
-}
-
-// isFontType reports whether a media type names a font file.
-func isFontType(mt string) bool {
-	return strings.HasPrefix(mt, "font/") || strings.Contains(mt, "font-sfnt") || strings.Contains(mt, "x-font")
 }
