@@ -1,0 +1,12 @@
+ORC plugin for text
+Copyright 2026 Layer AI, Inc.
+
+This product includes software developed at Layer AI, Inc. (https://layer.ai).
+
+The plugin bundles Noto Sans Bold, Copyright 2022 The Noto Project Authors
+(https://github.com/notofonts/latin-greek-cyrillic), licensed under the SIL Open Font License,
+Version 1.1: internal/caption/fonts/OFL.txt.
+
+Its tests use a subset of Noto Sans JP Bold, Copyright 2014-2021 Adobe
+(https://github.com/notofonts/noto-cjk), licensed under the SIL Open Font License, Version 1.1:
+internal/caption/testdata/OFL-NotoSansJP.txt.
